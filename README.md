@@ -62,6 +62,24 @@ and unzip to `myfolder`, then
 
 This will create `output.pgn`
 
+## Extra scripts in this fork
+
+This fork of [asdfjkl/cbh2pgn](https://github.com/asdfjkl/cbh2pgn) adds tools for large databases. The decoder is Dominik Klein's work.
+
+    pip install python-chess tqdm
+
+| Script | What it does |
+|---|---|
+| `cb_to_sqlite.py` | Converts a whole `.cbh` database into an indexed SQLite file, using several processes. It resumes after interruption and skips duplicate games. |
+| `db_to_pgn.py` | Exports games from that SQLite file as PGN, with an optional filter. |
+| `extract_filtered.py` | Writes small PGN files for selected players and openings without decoding every game. |
+
+    python cb_to_sqlite.py path/to/base.cbh games.sqlite
+    python db_to_pgn.py games.sqlite carlsen.pgn --where "white LIKE 'Carlsen, Magnus%' OR black LIKE 'Carlsen, Magnus%'"
+    python extract_filtered.py path/to/base.cbh 200 out
+
+`--where` is placed into the SQL query as written, so do not pass it text from other people.
+
 ## License
 
 Copyright (c) 2022 Dominik Klein. Licensed under MIT (see file LICENSE)
